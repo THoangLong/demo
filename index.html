@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSotek Customer App Demo</title>
+  <style>
+    :root {
+      --primary: #0F3D75;
+      --primary-2: #1558A8;
+      --primary-soft: #EAF3FF;
+      --accent: #12B76A;
+      --warning: #F59E0B;
+      --danger: #DC2626;
+      --text: #0F172A;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --shadow: 0 18px 45px rgba(15, 61, 117, 0.15);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(21, 88, 168, 0.16), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(18, 183, 106, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .demo-shell {
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .brief {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 28px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      background: linear-gradient(145deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 24px rgba(15, 61, 117, 0.28);
+    }
+
+    .brand-row h1 {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .brand-row p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .brief h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .brief .desc {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .flow-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .flow-number {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--primary);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .flow-item strong {
+      font-size: 13px;
+    }
+
+    .flow-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 390px;
+      height: 812px;
+      background: #0B1220;
+      border-radius: 46px;
+      padding: 12px;
+      box-shadow: 0 30px 80px rgba(2, 6, 23, 0.42);
+      position: relative;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 28px;
+      background: #0B1220;
+      border-radius: 0 0 18px 18px;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .statusbar {
+      height: 44px;
+      padding: 14px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      color: #0F172A;
+      font-size: 12px;
+      font-weight: 800;
+      position: relative;
+      z-index: 10;
+    }
+
+    .page {
+      display: none;
+      height: calc(100% - 44px);
+      overflow-y: auto;
+      padding: 18px 20px 96px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(145deg, var(--primary), #0A2A52);
+      color: white;
+      border-radius: 28px;
+      padding: 24px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      right: -70px;
+      bottom: -70px;
+    }
+
+    .hero h2 {
+      font-size: 29px;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.55;
+      opacity: 0.9;
+    }
+
+    .hero-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 15px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, var(--primary-2), var(--primary));
+      color: white;
+      box-shadow: 0 10px 22px rgba(21, 88, 168, 0.25);
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1px solid #C9DDF7;
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-row {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .title {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .title h2 {
+      font-size: 24px;
+      letter-spacing: -0.4px;
+    }
+
+    .title p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #23324A;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #D8E2EE;
+      border-radius: 15px;
+      padding: 14px 14px;
+      font-size: 14px;
+      background: white;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 4px rgba(21, 88, 168, 0.09);
+    }
+
+    .helper {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 7px;
+      line-height: 1.4;
+    }
+
+    .link {
+      color: var(--primary-2);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .otp {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .otp input {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 13px 0;
+    }
+
+    .camera-box {
+      height: 190px;
+      border: 2px dashed #A6BEDB;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #F8FBFF, #EEF6FF);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+      margin: 16px 0;
+      padding: 20px;
+    }
+
+    .camera-box .emoji {
+      font-size: 42px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .success-badge, .warn-badge, .blue-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .success-badge {
+      background: #EAFBF2;
+      color: #087443;
+    }
+
+    .warn-badge {
+      background: #FFF7E8;
+      color: #A15C00;
+    }
+
+    .blue-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .home-header {
+      background: linear-gradient(145deg, var(--primary), #072B55);
+      color: white;
+      border-radius: 0 0 32px 32px;
+      margin: -18px -20px 18px;
+      padding: 28px 20px 24px;
+    }
+
+    .home-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .loan-card {
+      background: white;
+      color: var(--text);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    .loan-card small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .amount {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin: 6px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quick-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      min-height: 96px;
+      cursor: pointer;
+    }
+
+    .quick-card .qicon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .quick-card strong {
+      font-size: 13px;
+      display: block;
+      line-height: 1.3;
+    }
+
+    .quick-card span {
+      color: var(--muted);
+      font-size: 11px;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .product {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .product-icon {
+      min-width: 50px;
+      height: 50px;
+      border-radius: 17px;
+      background: var(--primary-soft);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .product strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .product p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .product .arrow {
+      margin-left: auto;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .range-value {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .range-value strong {
+      color: var(--primary);
+      font-size: 19px;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      accent-color: var(--primary-2);
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .check-item .status {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 0;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      padding-bottom: 20px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 32px;
+      width: 2px;
+      height: calc(100% - 32px);
+      background: var(--line);
+    }
+
+    .dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      background: #EEF2F7;
+      color: var(--muted);
+      z-index: 1;
+    }
+
+    .step.done .dot {
+      background: var(--accent);
+      color: white;
+    }
+
+    .step.current .dot {
+      background: var(--primary-2);
+      color: white;
+      box-shadow: 0 0 0 5px rgba(21, 88, 168, 0.12);
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .payment-row:last-child {
+      border-bottom: none;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .agent {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .map-pin {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+    }
+
+    .agent h4 {
+      margin-bottom: 4px;
+    }
+
+    .agent p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 78px;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 8px 10px;
+      z-index: 50;
+    }
+
+    .bottom-nav.show {
+      display: grid;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+    }
+
+    .nav-item span {
+      font-size: 20px;
+      display: block;
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toast {
+      position: absolute;
+      top: 58px;
+      left: 18px;
+      right: 18px;
+      background: #0F172A;
+      color: white;
+      padding: 13px 15px;
+      border-radius: 16px;
+      font-size: 13px;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 16px 32px rgba(2, 6, 23, 0.25);
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.46);
+      display: none;
+      align-items: flex-end;
+      z-index: 90;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      background: white;
+      border-radius: 28px 28px 0 0;
+      padding: 22px;
+      box-shadow: 0 -18px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        align-items: flex-start;
+      }
+      .demo-shell {
+        grid-template-columns: 1fr;
+      }
+      .brief {
+        order: 2;
+      }
+      .phone-wrap {
+        order: 1;
+      }
+    }
+
+    @media (max-width: 460px) {
+      body {
+        padding: 0;
+      }
+      .brief {
+        display: none;
+      }
+      .demo-shell {
+        display: block;
+      }
+      .phone {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        padding: 0;
+      }
+      .phone::before {
+        display: none;
+      }
+      .screen {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-shell">
+    <aside class="brief">
+      <div class="brand-row">
+        <div class="logo">S</div>
+        <div>
+          <h1>SmartSotek Finance</h1>
+          <p>Customer mobile app mockup</p>
+        </div>
+      </div>
+
+      <h2>UIUX demo cho app khách hàng vay</h2>
+      <p class="desc">
+        Demo happy case: khách hàng đăng ký bằng số điện thoại, OTP, eKYC CCCD,
+        đăng ký khoản vay, theo dõi hồ sơ, thanh toán kỳ đến hạn và tìm điểm thu/chi hộ.
+      </p>
+
+      <div class="chips">
+        <span class="chip">CCCD + OTP SMS</span>
+        <span class="chip">OCR/eKYC</span>
+        <span class="chip">Đăng ký vay</span>
+        <span class="chip">Theo dõi BPM</span>
+        <span class="chip">Thanh toán</span>
+      </div>
+
+      <div class="flow-list">
+        <div class="flow-item">
+          <div class="flow-number">1</div>
+          <div>
+            <strong>Đăng ký & eKYC</strong>
+            <span>Nhập SĐT, OTP, thông tin cá nhân, chụp CCCD và khuôn mặt.</span>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-number">2</div>
+          <div>
+            <strong>Trang chủ tài chính</strong>
+            <span>Hiển thị hồ sơ đang xử lý, khoản cần thanh toán và menu nhanh.</span>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-number">3</div>
+          <div>
+            <strong>Đăng ký khoản vay</strong>
+            <span>Chọn sản phẩm, nhập số tiền/kỳ hạn, upload hồ sơ và gửi yêu cầu.</span>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-number">4</div>
+          <div>
+            <strong>Theo dõi & thanh toán</strong>
+            <span>Timeline trạng thái hồ sơ và thanh toán kỳ đến hạn.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="statusbar">
+            <span>09:41</span>
+            <span>●●● 5G 🔋</span>
+          </div>
+
+          <div class="toast" id="toast">Thông báo</div>
+
+          <!-- ONBOARDING -->
+          <section class="page active" id="onboarding">
+            <div class="hero">
+              <div>
+                <div class="hero-icon">💳</div>
+                <h2>SmartSotek Finance</h2>
+                <p>Đăng ký vay, theo dõi hồ sơ và thanh toán khoản vay ngay trên điện thoại.</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-light" onclick="go('registerPhone')">Tạo tài khoản mới</button>
+                <button class="btn btn-outline" onclick="go('login')">Đăng nhập</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <span class="blue-badge">✨ App dành cho khách hàng</span>
+              <p class="helper" style="margin-top:10px">
+                Tích hợp Core để lấy thông tin khoản vay và tích hợp BPM để theo dõi trạng thái hồ sơ.
+              </p>
+            </div>
+          </section>
+
+          <!-- LOGIN -->
+          <section class="page" id="login">
+            <div class="title">
+              <div>
+                <h2>Đăng nhập</h2>
+                <p>Truy cập tài khoản SmartSotek của bạn</p>
+              </div>
+              <button class="icon-btn" onclick="go('onboarding')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="field">
+                <label>Username hoặc số CCCD</label>
+                <input value="nguyenvana" />
+              </div>
+              <div class="field">
+                <label>Mật khẩu</label>
+                <input type="password" value="12345678" />
+              </div>
+              <button class="btn btn-primary" onclick="login()">Đăng nhập</button>
+              <p class="helper center">
+                <span class="link" onclick="go('forgot')">Quên mật khẩu?</span>
+              </p>
+            </div>
+
+            <p class="helper center">Chưa có tài khoản? <span class="link" onclick="go('registerPhone')">Đăng ký ngay</span></p>
+          </section>
+
+          <!-- FORGOT -->
+          <section class="page" id="forgot">
+            <div class="title">
+              <div>
+                <h2>Quên mật khẩu</h2>
+                <p>Nhập username và SĐT đã đăng ký để nhận OTP</p>
+              </div>
+              <button class="icon-btn" onclick="go('login')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="field">
+                <label>Username</label>
+                <input placeholder="Nhập username" />
+              </div>
+              <div class="field">
+                <label>Số điện thoại</label>
+                <input placeholder="Nhập số điện thoại" />
+              </div>
+              <button class="btn btn-primary" onclick="showToast('OTP đã được gửi về số điện thoại đã đăng ký')">Gửi OTP</button>
+            </div>
+          </section>
+
+          <!-- REGISTER PHONE -->
+          <section class="page" id="registerPhone">
+            <div class="title">
+              <div>
+                <h2>Đăng ký tài khoản</h2>
+                <p>Nhập số điện thoại để nhận mã OTP qua SMS</p>
+              </div>
+              <button class="icon-btn" onclick="go('onboarding')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="field">
+                <label>Số điện thoại</label>
+                <input id="phoneInput" placeholder="Ví dụ: 0912345678" />
+                <p class="helper">Số điện thoại dùng để xác thực OTP và nhận thông báo khoản vay.</p>
+              </div>
+              <button class="btn btn-primary" onclick="validatePhone()">Tiếp tục</button>
+            </div>
+
+            <div class="card">
+              <span class="warn-badge">🔒 Bảo mật</span>
+              <p class="helper">Ứng dụng tự động đăng xuất sau 3 phút không hoạt động để bảo vệ tài khoản.</p>
+            </div>
+          </section>
+
+          <!-- OTP -->
+          <section class="page" id="otp">
+            <div class="title">
+              <div>
+                <h2>Xác thực OTP</h2>
+                <p>Mã OTP đã được gửi qua SMS</p>
+              </div>
+              <button class="icon-btn" onclick="go('registerPhone')">←</button>
+            </div>
+
+            <div class="card center">
+              <span class="blue-badge">SMS OTP</span>
+              <div class="otp">
+                <input maxlength="1" value="1" />
+                <input maxlength="1" value="2" />
+                <input maxlength="1" value="3" />
+                <input maxlength="1" value="4" />
+                <input maxlength="1" value="5" />
+                <input maxlength="1" value="6" />
+              </div>
+              <p class="helper">Không nhận được mã? Gửi lại sau 60s</p>
+              <div class="btn-row">
+                <button class="btn btn-primary" onclick="go('personalInfo')">Xác nhận OTP</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PERSONAL INFO -->
+          <section class="page" id="personalInfo">
+            <div class="title">
+              <div>
+                <h2>Thông tin cá nhân</h2>
+                <p>Thông tin dùng để tạo tài khoản và eKYC</p>
+              </div>
+              <button class="icon-btn" onclick="go('otp')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="field">
+                <label>Họ và tên</label>
+                <input value="Nguyễn Văn A" />
+              </div>
+              <div class="field">
+                <label>Số CCCD/CMT</label>
+                <input value="001205123456" />
+              </div>
+              <div class="field">
+                <label>Username</label>
+                <input value="nguyenvana" />
+              </div>
+              <div class="field">
+                <label>Mật khẩu</label>
+                <input type="password" value="12345678" />
+              </div>
+              <div class="field">
+                <label>Xác nhận mật khẩu</label>
+                <input type="password" value="12345678" />
+              </div>
+              <button class="btn btn-primary" onclick="go('captureId')">Tiếp tục eKYC</button>
+            </div>
+          </section>
+
+          <!-- CAPTURE ID -->
+          <section class="page" id="captureId">
+            <div class="title">
+              <div>
+                <h2>Chụp CCCD</h2>
+                <p>Ảnh rõ nét, không mất góc, không bị lóa</p>
+              </div>
+              <button class="icon-btn" onclick="go('personalInfo')">←</button>
+            </div>
+
+            <div class="card">
+              <span class="blue-badge">Bước 1/2</span>
+              <div class="camera-box">
+                <div>
+                  <span class="emoji">🪪</span>
+                  <strong>Đưa CCCD vào khung hình</strong>
+                  <p class="helper">Chụp mặt trước và mặt sau CCCD</p>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="go('captureFace')">Đã chụp CCCD</button>
+            </div>
+          </section>
+
+          <!-- CAPTURE FACE -->
+          <section class="page" id="captureFace">
+            <div class="title">
+              <div>
+                <h2>Xác minh khuôn mặt</h2>
+                <p>Đưa khuôn mặt vào chính giữa khung hình</p>
+              </div>
+              <button class="icon-btn" onclick="go('captureId')">←</button>
+            </div>
+
+            <div class="card">
+              <span class="blue-badge">Bước 2/2</span>
+              <div class="camera-box">
+                <div>
+                  <span class="emoji">🙂</span>
+                  <strong>Chụp ảnh khuôn mặt</strong>
+                  <p class="helper">Không đeo kính râm, khẩu trang hoặc che mặt</p>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="go('ekycResult')">Thực hiện eKYC</button>
+            </div>
+          </section>
+
+          <!-- EKYC RESULT -->
+          <section class="page" id="ekycResult">
+            <div class="title">
+              <div>
+                <h2>Kết quả xác minh</h2>
+                <p>OCR và eKYC đã hoàn tất</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="success-badge">✓ eKYC thành công</span>
+              <div class="payment-row"><span>Họ tên</span><strong>Nguyễn Văn A</strong></div>
+              <div class="payment-row"><span>Số CCCD</span><strong>001205123456</strong></div>
+              <div class="payment-row"><span>Ngày sinh</span><strong>31/10/2005</strong></div>
+              <div class="payment-row"><span>Địa chỉ</span><strong>Hà Nội</strong></div>
+              <div class="payment-row"><span>Kết quả</span><strong>Đạt</strong></div>
+              <button class="btn btn-success" onclick="registerSuccess()" style="margin-top:16px">Xác nhận & tạo tài khoản</button>
+            </div>
+          </section>
+
+          <!-- REGISTER SUCCESS -->
+          <section class="page" id="successRegister">
+            <div class="card center" style="margin-top:120px">
+              <div style="font-size:64px;margin-bottom:14px">✅</div>
+              <h2>Tạo tài khoản thành công</h2>
+              <p class="helper" style="margin:12px 0 22px">Bạn có thể đăng nhập và bắt đầu đăng ký khoản vay trên SmartSotek.</p>
+              <button class="btn btn-primary" onclick="login()">Vào trang chủ</button>
+            </div>
+          </section>
+
+          <!-- HOME -->
+          <section class="page" id="home">
+            <div class="home-header">
+              <div class="home-top">
+                <div>
+                  <p style="opacity:.8;font-size:13px">Xin chào,</p>
+                  <h2>Nguyễn Văn A</h2>
+                </div>
+                <div class="avatar">A</div>
+              </div>
+
+              <div class="loan-card">
+                <small>Khoản cần thanh toán kỳ này</small>
+                <div class="amount">1.250.000đ</div>
+                <p class="helper">Hạn thanh toán: 20/06/2026</p>
+                <button class="btn btn-primary" onclick="go('repayment')" style="margin-top:14px">Thanh toán ngay</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="quick-card" onclick="go('loanProduct')">
+                <div class="qicon">💰</div>
+                <strong>Đăng ký khoản vay</strong>
+                <span>Vay tiêu dùng, mua xe, kinh doanh</span>
+              </div>
+              <div class="quick-card" onclick="go('applicationStatus')">
+                <div class="qicon">📌</div>
+                <strong>Theo dõi hồ sơ</strong>
+                <span>Sale, DE, thẩm định, phê duyệt</span>
+              </div>
+              <div class="quick-card" onclick="go('agents')">
+                <div class="qicon">📍</div>
+                <strong>Điểm thu/chi hộ</strong>
+                <span>Tìm điểm gần bạn</span>
+              </div>
+              <div class="quick-card" onclick="go('notifications')">
+                <div class="qicon">🔔</div>
+                <strong>Thông báo</strong>
+                <span>Khoản vay và chương trình</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <span class="warn-badge">Đang thẩm định</span>
+                  <h3 style="margin-top:10px">Hồ sơ HS001234</h3>
+                  <p class="helper">Cán bộ đang xác minh thông tin khoản vay của bạn.</p>
+                </div>
+                <button class="icon-btn" onclick="go('applicationStatus')">›</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- LOAN PRODUCT -->
+          <section class="page" id="loanProduct">
+            <div class="title">
+              <div>
+                <h2>Chọn sản phẩm vay</h2>
+                <p>Lựa chọn nhu cầu phù hợp với bạn</p>
+              </div>
+              <button class="icon-btn" onclick="go('home')">←</button>
+            </div>
+
+            <div class="card product" onclick="go('loanForm')">
+              <div class="product-icon">🛵</div>
+              <div>
+                <strong>Vay mua xe</strong>
+                <p>Phù hợp khách hàng cần mua xe máy/xe phục vụ đi lại.</p>
+              </div>
+              <div class="arrow">›</div>
+            </div>
+
+            <div class="card product" onclick="go('loanForm')">
+              <div class="product-icon">🏪</div>
+              <div>
+                <strong>Vay kinh doanh nhỏ lẻ</strong>
+                <p>Dành cho hộ kinh doanh, tiểu thương cần bổ sung vốn.</p>
+              </div>
+              <div class="arrow">›</div>
+            </div>
+
+            <div class="card product" onclick="go('loanForm')">
+              <div class="product-icon">🧾</div>
+              <div>
+                <strong>Vay tiêu dùng cá nhân</strong>
+                <p>Phù hợp nhu cầu chi tiêu cá nhân, gia đình.</p>
+              </div>
+              <div class="arrow">›</div>
+            </div>
+          </section>
+
+          <!-- LOAN FORM -->
+          <section class="page" id="loanForm">
+            <div class="title">
+              <div>
+                <h2>Thông tin khoản vay</h2>
+                <p>Nhập nhu cầu vay của bạn</p>
+              </div>
+              <button class="icon-btn" onclick="go('loanProduct')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="field">
+                <div class="range-value">
+                  <label style="margin:0">Số tiền muốn vay</label>
+                  <strong id="moneyText">30.000.000đ</strong>
+                </div>
+                <input type="range" min="5000000" max="100000000" step="5000000" value="30000000" oninput="updateMoney(this.value)" />
+              </div>
+
+              <div class="field">
+                <label>Kỳ hạn vay</label>
+                <select>
+                  <option>6 tháng</option>
+                  <option selected>12 tháng</option>
+                  <option>18 tháng</option>
+                  <option>24 tháng</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Mục đích vay</label>
+                <select>
+                  <option selected>Kinh doanh nhỏ lẻ</option>
+                  <option>Mua xe</option>
+                  <option>Tiêu dùng cá nhân</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Thu nhập hàng tháng</label>
+                <input value="15.000.000đ" />
+              </div>
+
+              <button class="btn btn-primary" onclick="go('uploadDocs')">Tiếp tục</button>
+            </div>
+          </section>
+
+          <!-- UPLOAD DOCS -->
+          <section class="page" id="uploadDocs">
+            <div class="title">
+              <div>
+                <h2>Hồ sơ vay</h2>
+                <p>Upload giấy tờ để hoàn tất đề nghị vay</p>
+              </div>
+              <button class="icon-btn" onclick="go('loanForm')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="checklist">
+                <div class="check-item">
+                  <span>🪪</span>
+                  <strong>CCCD/CMT</strong>
+                  <span class="status">Đã có</span>
+                </div>
+                <div class="check-item">
+                  <span>📄</span>
+                  <strong>Chứng minh thu nhập</strong>
+                  <span class="status">Tải lên</span>
+                </div>
+                <div class="check-item">
+                  <span>🏪</span>
+                  <strong>Giấy tờ kinh doanh</strong>
+                  <span class="status">Tải lên</span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" onclick="go('confirmLoan')" style="margin-top:16px">Tiếp tục</button>
+            </div>
+          </section>
+
+          <!-- CONFIRM LOAN -->
+          <section class="page" id="confirmLoan">
+            <div class="title">
+              <div>
+                <h2>Xác nhận đề nghị vay</h2>
+                <p>Kiểm tra lại thông tin trước khi gửi</p>
+              </div>
+              <button class="icon-btn" onclick="go('uploadDocs')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="payment-row"><span>Sản phẩm</span><strong>Vay kinh doanh</strong></div>
+              <div class="payment-row"><span>Số tiền</span><strong>30.000.000đ</strong></div>
+              <div class="payment-row"><span>Kỳ hạn</span><strong>12 tháng</strong></div>
+              <div class="payment-row"><span>Hồ sơ</span><strong>Đã tải lên</strong></div>
+
+              <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:600">
+                <input type="checkbox" checked style="width:auto;margin-top:3px" />
+                Tôi xác nhận thông tin đã cung cấp là chính xác.
+              </label>
+
+              <button class="btn btn-primary" onclick="showSubmitModal()" style="margin-top:16px">Gửi đề nghị vay</button>
+            </div>
+          </section>
+
+          <!-- APPLICATION STATUS -->
+          <section class="page" id="applicationStatus">
+            <div class="title">
+              <div>
+                <h2>Theo dõi hồ sơ</h2>
+                <p>Mã hồ sơ: HS001234</p>
+              </div>
+              <button class="icon-btn" onclick="go('home')">←</button>
+            </div>
+
+            <div class="card">
+              <span class="warn-badge">Đang thẩm định</span>
+              <p class="helper">Hồ sơ được cập nhật từ BPM. Bạn sẽ nhận thông báo khi chuyển bước.</p>
+            </div>
+
+            <div class="card">
+              <div class="timeline">
+                <div class="step done">
+                  <div class="dot">✓</div>
+                  <div>
+                    <strong>Sale tiếp nhận</strong>
+                    <p>Hồ sơ đã được ghi nhận từ kênh bán hàng.</p>
+                  </div>
+                </div>
+                <div class="step done">
+                  <div class="dot">✓</div>
+                  <div>
+                    <strong>Data Entry kiểm tra</strong>
+                    <p>Cán bộ nhập liệu đã kiểm tra thông tin cơ bản.</p>
+                  </div>
+                </div>
+                <div class="step current">
+                  <div class="dot">3</div>
+                  <div>
+                    <strong>Đang thẩm định</strong>
+                    <p>Cán bộ thẩm định đang xác minh khoản vay.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="dot">4</div>
+                  <div>
+                    <strong>Chờ phê duyệt</strong>
+                    <p>Hồ sơ sẽ được chuyển cho Approver sau khi thẩm định.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="dot">5</div>
+                  <div>
+                    <strong>Chờ giải ngân</strong>
+                    <p>Khoản vay được chuyển sang bước giải ngân sau khi phê duyệt.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LOANS -->
+          <section class="page" id="loans">
+            <div class="title">
+              <div>
+                <h2>Khoản vay của tôi</h2>
+                <p>Quản lý hợp đồng, lịch trả nợ và tất toán</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="success-badge">Đang hoạt động</span>
+              <h3 style="margin-top:10px">Hợp đồng KV001</h3>
+              <div class="payment-row"><span>Dư nợ còn lại</span><strong>18.500.000đ</strong></div>
+              <div class="payment-row"><span>Kỳ tiếp theo</span><strong>1.250.000đ</strong></div>
+              <div class="payment-row"><span>Hạn thanh toán</span><strong>20/06/2026</strong></div>
+              <div class="btn-row">
+                <button class="btn btn-primary" onclick="go('repayment')">Thanh toán</button>
+                <button class="btn btn-outline" onclick="go('earlySettlement')">Tất toán trước hạn</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- REPAYMENT -->
+          <section class="page" id="repayment">
+            <div class="title">
+              <div>
+                <h2>Thanh toán khoản vay</h2>
+                <p>Kỳ thanh toán tháng 06/2026</p>
+              </div>
+              <button class="icon-btn" onclick="go('home')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="payment-row"><span>Gốc</span><strong>900.000đ</strong></div>
+              <div class="payment-row"><span>Lãi</span><strong>300.000đ</strong></div>
+              <div class="payment-row"><span>Phí</span><strong>50.000đ</strong></div>
+              <div class="payment-row"><span>Tổng thanh toán</span><strong>1.250.000đ</strong></div>
+            </div>
+
+            <div class="card">
+              <label>Phương thức thanh toán</label>
+              <select>
+                <option>Tài khoản ngân hàng liên kết</option>
+                <option>QR chuyển khoản</option>
+                <option>Điểm thu hộ</option>
+              </select>
+              <button class="btn btn-primary" onclick="paymentSuccess()" style="margin-top:16px">Xác nhận thanh toán</button>
+            </div>
+          </section>
+
+          <!-- PAYMENT SUCCESS -->
+          <section class="page" id="paymentSuccess">
+            <div class="card center" style="margin-top:90px">
+              <div style="font-size:64px;margin-bottom:14px">✅</div>
+              <h2>Thanh toán thành công</h2>
+              <p class="helper" style="margin:12px 0 22px">Biên nhận đã được gửi qua ứng dụng và SMS.</p>
+              <div class="payment-row"><span>Số tiền</span><strong>1.250.000đ</strong></div>
+              <div class="payment-row"><span>Mã giao dịch</span><strong>PMT123456</strong></div>
+              <button class="btn btn-primary" onclick="go('home')" style="margin-top:16px">Về trang chủ</button>
+            </div>
+          </section>
+
+          <!-- EARLY SETTLEMENT -->
+          <section class="page" id="earlySettlement">
+            <div class="title">
+              <div>
+                <h2>Tất toán trước hạn</h2>
+                <p>Thanh toán toàn bộ dư nợ trước hạn hợp đồng</p>
+              </div>
+              <button class="icon-btn" onclick="go('loans')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="payment-row"><span>Dư nợ gốc còn lại</span><strong>18.500.000đ</strong></div>
+              <div class="payment-row"><span>Lãi tạm tính</span><strong>300.000đ</strong></div>
+              <div class="payment-row"><span>Phí tất toán</span><strong>200.000đ</strong></div>
+              <div class="payment-row"><span>Tổng cần thanh toán</span><strong>19.000.000đ</strong></div>
+              <button class="btn btn-primary" onclick="showToast('Yêu cầu tất toán đã được ghi nhận')" style="margin-top:16px">Gửi yêu cầu tất toán</button>
+            </div>
+          </section>
+
+          <!-- AGENTS -->
+          <section class="page" id="agents">
+            <div class="title">
+              <div>
+                <h2>Điểm thu/chi hộ</h2>
+                <p>Tìm đại lý gần nhất để thanh toán hoặc nhận tiền</p>
+              </div>
+              <button class="icon-btn" onclick="go('home')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="field">
+                <label>Tìm theo tỉnh/thành</label>
+                <select>
+                  <option>Hà Nội</option>
+                  <option>TP. Hồ Chí Minh</option>
+                  <option>Đà Nẵng</option>
+                </select>
+              </div>
+              <button class="btn btn-outline" onclick="showToast('Đã lọc điểm giao dịch gần bạn')">Tìm điểm gần tôi</button>
+            </div>
+
+            <div class="card agent">
+              <div class="map-pin">📍</div>
+              <div>
+                <h4>Đại lý Bà Triệu</h4>
+                <p>35 Bà Triệu, Hoàn Kiếm, Hà Nội</p>
+                <p>SĐT: 024 8888 9999 · Cách bạn 1.2 km</p>
+              </div>
+            </div>
+
+            <div class="card agent">
+              <div class="map-pin">📍</div>
+              <div>
+                <h4>Điểm thu hộ Minh Khai</h4>
+                <p>120 Minh Khai, Hai Bà Trưng, Hà Nội</p>
+                <p>SĐT: 024 7777 6666 · Cách bạn 2.4 km</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- NOTIFICATIONS -->
+          <section class="page" id="notifications">
+            <div class="title">
+              <div>
+                <h2>Thông báo</h2>
+                <p>Khoản vay và chương trình ưu đãi</p>
+              </div>
+              <button class="icon-btn" onclick="go('home')">←</button>
+            </div>
+
+            <div class="card">
+              <span class="blue-badge">Khoản vay</span>
+              <h3 style="margin-top:10px">Hồ sơ đang được thẩm định</h3>
+              <p class="helper">Hồ sơ HS001234 đang ở bước thẩm định. Bạn sẽ được thông báo khi có kết quả mới.</p>
+            </div>
+
+            <div class="card">
+              <span class="warn-badge">Nhắc hạn</span>
+              <h3 style="margin-top:10px">Sắp đến hạn thanh toán</h3>
+              <p class="helper">Kỳ thanh toán 1.250.000đ sẽ đến hạn vào 20/06/2026.</p>
+            </div>
+
+            <div class="card">
+              <span class="success-badge">Chương trình</span>
+              <h3 style="margin-top:10px">Ưu đãi vay kinh doanh</h3>
+              <p class="helper">Khách hàng hộ kinh doanh có thể nhận ưu đãi phí hồ sơ trong tháng này.</p>
+            </div>
+          </section>
+
+          <!-- PROFILE -->
+          <section class="page" id="profile">
+            <div class="title">
+              <div>
+                <h2>Cá nhân</h2>
+                <p>Quản lý tài khoản và bảo mật</p>
+              </div>
+            </div>
+
+            <div class="card center">
+              <div class="avatar" style="margin:0 auto 12px;background:var(--primary);color:white">A</div>
+              <h3>Nguyễn Văn A</h3>
+              <p class="helper">CCCD: ********3456 · SĐT: 09******78</p>
+            </div>
+
+            <div class="card product" onclick="go('bankLink')">
+              <div class="product-icon">🏦</div>
+              <div>
+                <strong>Tài khoản ngân hàng liên kết</strong>
+                <p>Vietcombank **** 1234</p>
+              </div>
+              <div class="arrow">›</div>
+            </div>
+
+            <div class="card product" onclick="showToast('Face ID/Vân tay đã được bật cho lần đăng nhập sau')">
+              <div class="product-icon">🔐</div>
+              <div>
+                <strong>Bảo mật đăng nhập</strong>
+                <p>OTP, Face ID, vân tay và tự động đăng xuất sau 3 phút.</p>
+              </div>
+              <div class="arrow">›</div>
+            </div>
+
+            <button class="btn btn-outline" onclick="go('login')">Đăng xuất</button>
+          </section>
+
+          <!-- BANK LINK -->
+          <section class="page" id="bankLink">
+            <div class="title">
+              <div>
+                <h2>Liên kết ngân hàng</h2>
+                <p>Liên kết để thanh toán khoản vay nhanh hơn</p>
+              </div>
+              <button class="icon-btn" onclick="go('profile')">←</button>
+            </div>
+
+            <div class="card">
+              <div class="field">
+                <label>Ngân hàng</label>
+                <select>
+                  <option>Vietcombank</option>
+                  <option>Techcombank</option>
+                  <option>MB Bank</option>
+                  <option>ACB</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Số tài khoản</label>
+                <input value="0123456789" />
+              </div>
+              <div class="field">
+                <label>Chủ tài khoản</label>
+                <input value="NGUYEN VAN A" />
+              </div>
+              <button class="btn btn-primary" onclick="showToast('Đã gửi OTP xác thực liên kết ngân hàng')">Liên kết tài khoản</button>
+            </div>
+          </section>
+
+          <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" onclick="tab('home', this)"><span>🏠</span>Trang chủ</button>
+            <button class="nav-item" onclick="tab('loans', this)"><span>💳</span>Khoản vay</button>
+            <button class="nav-item" onclick="tab('applicationStatus', this)"><span>📌</span>Hồ sơ</button>
+            <button class="nav-item" onclick="tab('agents', this)"><span>📍</span>Điểm GD</button>
+            <button class="nav-item" onclick="tab('profile', this)"><span>👤</span>Cá nhân</button>
+          </nav>
+
+          <div class="modal-backdrop" id="submitModal">
+            <div class="modal">
+              <h3>Gửi đề nghị vay thành công</h3>
+              <p>Mã hồ sơ của bạn là <strong>HS001234</strong>. Hệ thống sẽ chuyển hồ sơ sang bước tiếp nhận và thẩm định.</p>
+              <button class="btn btn-primary" onclick="closeSubmitModal()">Theo dõi hồ sơ</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const protectedPages = [
+      "home", "loanProduct", "loanForm", "uploadDocs", "confirmLoan",
+      "applicationStatus", "loans", "repayment", "paymentSuccess",
+      "earlySettlement", "agents", "notifications", "profile", "bankLink"
+    ];
+
+    function go(pageId) {
+      document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+
+      const nav = document.getElementById("bottomNav");
+      if (protectedPages.includes(pageId)) {
+        nav.classList.add("show");
+      } else {
+        nav.classList.remove("show");
+      }
+
+      if (!["home", "loans", "applicationStatus", "agents", "profile"].includes(pageId)) {
+        document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+      }
+    }
+
+    function tab(pageId, element) {
+      go(pageId);
+      document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+      element.classList.add("active");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function validatePhone() {
+      const phone = document.getElementById("phoneInput").value.trim();
+      if (!phone || phone.length < 9) {
+        showToast("Vui lòng nhập số điện thoại hợp lệ");
+        return;
+      }
+      showToast("OTP đã được gửi qua SMS");
+      setTimeout(() => go("otp"), 500);
+    }
+
+    function login() {
+      go("home");
+      document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+      document.querySelector(".nav-item").classList.add("active");
+      showToast("Đăng nhập thành công");
+    }
+
+    function registerSuccess() {
+      go("successRegister");
+      showToast("Tài khoản đã được tạo thành công");
+    }
+
+    function updateMoney(value) {
+      const formatted = Number(value).toLocaleString("vi-VN") + "đ";
+      document.getElementById("moneyText").textContent = formatted;
+    }
+
+    function showSubmitModal() {
+      document.getElementById("submitModal").classList.add("show");
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("submitModal").classList.remove("show");
+      go("applicationStatus");
+    }
+
+    function paymentSuccess() {
+      go("paymentSuccess");
+      showToast("Thanh toán thành công");
+    }
+  </script>
+</body>
+</html>
